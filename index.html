@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Congratulation Sayang</title>
+<title>LoveYou Sayang</title>
 <meta name="claude:search" content="Halaman hadiah animasi ASCII: bunga yang kembang dan love yang berdenyut, dengan ucapan pendek. Tekan skrin untuk bertukar antara bunga dan love.">
 <style>
 :root{color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
@@ -24,17 +24,26 @@ button{font:inherit;font-size:1.1rem;padding:12px 30px;border:0;border-radius:30
 <canvas id="c" aria-label="Animasi bunga dan love"></canvas>
 <div id="box" hidden></div>
 <h1 id="t"></h1>
-<p id="s">Tekan skrin</p>
+<p id="s">Tekan sini</p>
 <script>
 // ===== UBAH DI SINI SAHAJA =====
-const TAJUK = "Congratulation";       // tajuk halaman
+const TAJUK = "Thanks For Everything";       // tajuk halaman
 const NAMA = "Sayang";               // nama panggilan dia
 const TARIKH_JADIAN = "2019-08-30";  // tahun-bulan-hari
-const SURAT = "Terima kasih sebab sentiasa ada. Setiap hari dengan awak buat saya rasa bertuah. Saya sayang awak.";
+const SURAT = "I may not be the perfect boyfriend, but I want to be someone who always makes you feel loved, appreciated and valued. Thank you for staying, for understanding me and for loving me even on my difficult days. I know sometimes I make mistakes, but please never doubt how important you are to me.
+  
+I don't just appreciate you for what you do, but I appreciate you for who you are. You are someone I never want to take for granted. I hope I can keep making you happy, just like how you make my life happier. ❤️";
 const GAMBAR = [
-  ["L1.jpeg", "Kenangan pertama kita"],
-  ["L2.jpeg", "Saya suka senyuman awak"],
-  ["L3.jpeg", "Nak lagi banyak kenangan dengan awak"]
+  ["L1.jpeg", "You are my favourite person ❤️"],
+  ["L2.jpeg", "Thanks sebab hadir dalam hidup I Sayang"],
+  ["L3.jpeg", "I want to create more memory with you"],
+  ["L4.jpeg", "Every moment with you is special"],
+  ["L5.jpeg", "I hope you know how much I appreciate you"],
+  ["L6.jpeg", "You are my happiness"],
+  ["L7.jpeg", "I may not be perfect, but my love for you is real"],
+  ["L8.jpeg", "I hope we still together to create more memory"],
+  ["L9.jpeg", "More memories, more laughter, more love"],
+  ["L10.jpeg", "I choose you, today, tomorrow and always ❤️"]
 ];
 // ===============================
 </script>
@@ -101,27 +110,27 @@ function show(){
   clearInterval(timer);box.textContent='';
   box.hidden=page<2;c.hidden=page>=2;
   start=performance.now();
-  if(page===0){scene=0;title(TAJUK,'Tekan skrin');}
-  else if(page===1){scene=1;title('Saya sayang awak','Tekan lagi');}
+  if(page===0){scene=0;title(TAJUK,'Tekan sini');}
+  else if(page===1){scene=1;title('I Love You Sayang','Tekan lagi');}
   else if(page===2){
     const hari=Math.max(0,Math.floor((Date.now()-new Date(TARIKH_JADIAN+'T00:00:00'))/864e5));
-    title('Dah '+hari+' hari kita bersama','Tekan untuk teruskan');
+    title('Dah '+hari+' Day Together','Tekan sini');
     const p=el('div');let i=0;
     timer=setInterval(()=>{p.textContent=SURAT.slice(0,++i);if(i>=SURAT.length)clearInterval(timer);},60);
   }else if(page<3+GAMBAR.length){
     const [file,ayat]=GAMBAR[page-3];
-    title(ayat,'Tekan untuk teruskan');
+    title(ayat,'Tekan sini');
     const img=el('img');img.alt=ayat;
     img.onerror=()=>{img.hidden=true;el('div','Belum ada '+file);};
     img.src=file;
   }else{
-    title('Sayang saya tak?','');
+    title('You Love Me Or Not??','');
     const ya=el('button','Sayang'),tak=el('button','Tak');tak.id='tak';
     const lari=e=>{e.preventDefault();e.stopPropagation();
       tak.style.transform=`translate(${(Math.random()-.5)*220}px,${(Math.random()-.5)*200}px)`;};
     tak.onpointerdown=lari;tak.onpointerenter=lari;tak.onclick=lari;
     ya.onclick=e=>{e.stopPropagation();box.textContent='';box.hidden=true;c.hidden=false;scene=1;page=-1;
-      title('Yeay! Saya pun sayang awak','Tekan untuk ulang');};
+      title('Yeay! I pun Sayangg u cayangggg','Tekan untuk ulang');};
   }
 }
 document.body.addEventListener('click',()=>{
